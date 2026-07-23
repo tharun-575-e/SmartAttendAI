@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Student Registration</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/student.css') }}">
+
+</head>
+<body>
+
+<div class="container">
+
+<h1>Student Registration</h1>
+
+<form action="/add_student" method="POST" enctype="multipart/form-data">
+
+<label>Student Name</label>
+
+<input
+type="text"
+name="name"
+placeholder="Enter Student Name"
+required>
+
+
+<label>Register Number</label>
+
+<input
+type="text"
+name="reg_no"
+placeholder="Enter Register Number"
+required>
+
+
+<label>Department</label>
+
+<select name="department" required>
+
+<option value="">Select Department</option>
+
+<option value="CSE">CSE</option>
+
+<option value="ECE">ECE</option>
+
+<option value="EEE">EEE</option>
+
+<option value="MECH">MECH</option>
+
+<option value="CIVIL">CIVIL</option>
+
+</select>
+
+
+<label>Year</label>
+
+<select name="year" required>
+
+<option value="">Select Year</option>
+
+<option value="1st Year">1st Year</option>
+
+<option value="2nd Year">2nd Year</option>
+
+<option value="3rd Year">3rd Year</option>
+
+<option value="4th Year">4th Year</option>
+
+</select>
+
+
+<label>Section</label>
+
+<select name="section" required>
+
+<option value="">Select Section</option>
+
+<option value="A">A</option>
+
+<option value="B">B</option>
+
+<option value="C">C</option>
+
+</select>
+
+
+<label>Upload Student Photo</label>
+
+<input
+type="file"
+name="photo"
+accept="image/*"
+required>
+
+
+<br><br>
+
+<button type="submit">
+Save Student
+</button>
+
+</form>
+
+</div>
+
+</body>
+</html>

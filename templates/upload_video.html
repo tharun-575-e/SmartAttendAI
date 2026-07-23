@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Classroom Video</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/upload_video.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Upload Classroom Video</h1>
+
+    <form action="/save_video" method="POST" enctype="multipart/form-data">
+
+        <label>Department</label>
+        <select name="department" required>
+            <option value="">Select Department</option>
+            <option>CSE</option>
+            <option>ECE</option>
+            <option>EEE</option>
+            <option>MECH</option>
+            <option>CIVIL</option>
+        </select>
+
+        <label>Year</label>
+        <select name="year" required>
+            <option value="">Select Year</option>
+            <option>1st Year</option>
+            <option>2nd Year</option>
+            <option>3rd Year</option>
+            <option>4th Year</option>
+        </select>
+
+        <label>Section</label>
+        <select name="section" required>
+            <option value="">Select Section</option>
+            <option>A</option>
+            <option>B</option>
+            <option>C</option>
+        </select>
+
+        <label>Subject</label>
+        <input type="text" name="subject" required>
+
+        <label>Upload Video</label>
+        <input type="file" name="video" accept=".mp4,.avi,.mov" required>
+
+        <button type="submit">Upload Video</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

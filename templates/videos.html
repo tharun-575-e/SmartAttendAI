@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Uploaded Videos</title>
+</head>
+<body>
+
+<h1>Uploaded Videos</h1>
+
+<table border="1" cellpadding="10">
+
+    <tr>
+        <th>ID</th>
+        <th>Department</th>
+        <th>Year</th>
+        <th>Section</th>
+        <th>Subject</th>
+        <th>Video</th>
+    </tr>
+
+    {% for video in videos %}
+    <tr>
+        <td>{{ video[0] }}</td>
+        <td>{{ video[1] }}</td>
+        <td>{{ video[2] }}</td>
+        <td>{{ video[3] }}</td>
+        <td>{{ video[4] }}</td>
+        <td>{{ video[5] }}</td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+</body>
+</html>

@@ -1,0 +1,17 @@
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.log
+.env
+.vscode/
+
+dataset/*
+uploads/*
+videos/*
+extracted_frames/*
+
+!dataset/.gitkeep
+!uploads/.gitkeep
+!videos/.gitkeep
+!extracted_frames/.gitkeep

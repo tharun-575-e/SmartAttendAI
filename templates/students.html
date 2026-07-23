@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registered Students</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/student_list.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Registered Students</h1>
+
+    <div class="top-bar">
+        <a href="/student">
+            <button class="add-btn">+ Add New Student</button>
+        </a>
+    </div>
+
+    {% if students %}
+
+    <table>
+
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Photo</th>
+                <th>Name</th>
+                <th>Register No</th>
+                <th>Department</th>
+                <th>Year</th>
+                <th>Section</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+        {% for student in students %}
+
+            <tr>
+
+                <td>{{ student[0] }}</td>
+
+                <td>
+                    <img src="{{ url_for('uploaded_file', filename=student[6]) }}"
+                         alt="Student Photo"
+                         width="70"
+                         height="70">
+                </td>
+
+                <td>{{ student[1] }}</td>
+                <td>{{ student[2] }}</td>
+                <td>{{ student[3] }}</td>
+                <td>{{ student[4] }}</td>
+                <td>{{ student[5] }}</td>
+
+                <td>
+
+                    <a href="/edit_student/{{ student[0] }}">
+                        <button class="edit-btn">
+                            Edit
+                        </button>
+                    </a>
+
+                    <a href="/delete_student/{{ student[0] }}"
+                       onclick="return confirm('Are you sure you want to delete this student?');">
+
+                        <button class="delete-btn">
+                            Delete
+                        </button>
+
+                    </a>
+
+                </td>
+
+            </tr>
+
+        {% endfor %}
+
+        </tbody>
+
+    </table>
+
+    {% else %}
+
+    <h3>No students found.</h3>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
